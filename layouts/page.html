@@ -1,0 +1,82 @@
+{{ define "main" }}
+{{- partial "check.html" . -}}
+<article class="recipe">
+  <header>
+    <h1>{{ .Title }}
+      <span class="corner" aria-hidden="true">
+        <svg class="tree" style="--s:0.8" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+        <svg class="tree" style="--s:1" viewBox="0 0 24 40"><path class="ink" d="M12 31v7M12 3L3 31h18z"/></svg>
+        {{ partial "bag-end.html" . }}
+      </span>
+    </h1>
+    {{- with .Description }}
+    <p class="description">{{ . }}</p>
+    {{- end }}
+    <div class="facts">
+      {{- with .Params.time }}
+      {{- $parts := slice }}
+      {{- with .prep }}{{ $parts = $parts | append (printf "Prep %s" (partial "duration.html" .)) }}{{ end }}
+      {{- with .cook }}{{ $parts = $parts | append (printf "Cook %s" (partial "duration.html" .)) }}{{ end }}
+      {{- with .total }}{{ $parts = $parts | append (printf "Total %s" (partial "duration.html" .)) }}{{ end }}
+      {{- with .chill }}{{ $parts = $parts | append (printf "Chill %s" .) }}{{ end }}
+      <p><strong>Time:</strong> {{ range $i, $part := $parts }}{{ if $i }} {{ end }}<span class="part">{{ $part }}{{ if lt (add $i 1) (len $parts) }} ·{{ end }}</span>{{ end }}</p>
+      {{- end }}
+      {{- with .Params.servings }}
+      <p><strong>Servings:</strong> {{ . }}</p>
+      {{- end }}
+      {{- range $label, $values := dict "1 Type" .Params.types "2 Cuisine" .Params.cuisines }}
+      {{- with $values }}
+      <p><strong>{{ substr $label 2 }}:</strong> {{ delimit . ", " }}</p>
+      {{- end }}
+      {{- end }}
+      {{- with .Params.from }}
+      {{- if ne . $.Params.shared_by }}
+      <p><strong>From:</strong> {{ . }}</p>
+      {{- end }}
+      {{- end }}
+      <p><strong>Shared by:</strong> {{ .Params.shared_by }}</p>
+      <p class="screen-only"><strong>Cost:</strong> {{ partial "cost.html" .Params.cost }}</p>
+      {{- $tags := slice }}
+      {{- if partial "is-quick.html" . }}{{ $tags = $tags | append "Quick" }}{{ end }}
+      {{- if .Params.healthy }}{{ $tags = $tags | append "Healthy" }}{{ end }}
+      {{- if .Params.holiday }}{{ $tags = $tags | append "Holiday" }}{{ end }}
+      {{- with $tags }}
+      <p class="screen-only"><strong>Tags:</strong> {{ delimit . ", " }}</p>
+      {{- end }}
+    </div>
+    <button type="button" class="print screen-only" onclick="print()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5v-5h10v5M7 17H4.5A1.5 1.5 0 0 1 3 15.5V10a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 10v5.5a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 13.5h10v7H7z"/></svg>
+      Print this recipe
+    </button>
+  </header>
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  {{- with partial "cards.html" . }}
+  <div class="original">
+    {{- range . }}
+    {{- $card := . }}
+    {{- $texts := slice }}
+    <figure>
+      {{- range $i, $name := .images }}
+      {{- $image := $.Resources.Get $name }}
+      {{- if not $image }}{{ errorf "%s: can't find the image %q" $.File.Path $name }}{{ end }}
+      {{- with $image }}
+      {{- $small := partial "web-image.html" . }}
+      {{- $text := $.Resources.Get (replaceRE `\.[^.]+$` ".txt" $name) }}
+      {{- with $text }}{{ $texts = $texts | append . }}{{ end }}
+      <a href="{{ .RelPermalink }}"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $card.caption }}{{ if gt (len $card.images) 1 }} ({{ add $i 1 }} of {{ len $card.images }}){{ end }}{{ if $text }}, typed out below{{ end }}" loading="lazy"></a>
+      {{- end }}
+      {{- end }}
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+    {{- with $texts }}
+    {{- partial "card-text.html" . }}
+    {{- end }}
+    {{- end }}
+  </div>
+  {{- end }}
+</article>
+{{ end }}

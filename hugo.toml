@@ -1,0 +1,15 @@
+baseURL = "https://recipeswelike.com/"
+locale = "en-us"
+title = "Recipes We Like"
+
+# Recipes are sorted and filtered on the home page, so there are no tag pages.
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+# The JSON version of the home page is the data the search box looks through.
+[outputs]
+  home = ["html", "json"]
+
+[params]
+  email = "more@recipeswelike.com"  # Forwarded by Namecheap
+  quickMinutes = 45  # Longest total time that still counts as "Quick"

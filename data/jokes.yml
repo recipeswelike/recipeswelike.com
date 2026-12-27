@@ -1,0 +1,147 @@
+# Secret replies in the search box.
+#
+# search: what someone types. It has to be the whole search, but capitals and
+#         punctuation don't matter.
+# say:    the reply.
+# find:   optional. Searches for this instead, so the joke comes with recipes.
+#         Without it, the search runs on what was typed.
+
+# Food words
+
+- search: ["breakfast", "second breakfast"]
+  say: "We've had one, yes. What about second breakfast?"
+  find: breakfast
+
+- search: ["elevenses"]
+  say: "I don't think he knows about elevenses, Pip."
+  find: snacks
+
+- search: ["lunch", "luncheon", "afternoon tea", "dinner", "supper"]
+  say: "What about elevenses? Luncheon? Afternoon tea? Dinner? Supper?"
+  find: mains
+
+- search: ["potato", "potatoes", "po-ta-toes", "po-tay-toes"]
+  say: "Po-ta-toes! Boil 'em, mash 'em, stick 'em in a stew."
+  find: potato
+
+- search: ["tater", "taters"]
+  say: "What's taters, precious?"
+  find: potato
+
+- search: ["fish"]
+  say: "Spoiling nice fish! Give it to us raw, and wriggling!"
+
+- search: ["chicken", "turkey"]
+  say: "Crunchable birdses, precious!"
+
+- search: ["bird", "birds", "birdses"]
+  say: "Crunchable birdses, precious!"
+  find: chicken
+
+- search: ["tomato", "tomatoes", "sausage", "sausages", "bacon"]
+  say: "Tomatoes, sausages, nice crispy bacon."
+
+- search: ["mushroom", "mushrooms"]
+  say: "A shortcut to mushrooms!"
+
+- search: ["pork"]
+  say: "The salted pork is particularly good!"
+
+- search: ["meat", "beef", "steak", "steaks"]
+  say: "Looks like meat's back on the menu, boys!"
+
+- search: ["beer", "pint", "pints", "drink", "drinks"]
+  say: "It comes in pints? I'm getting one!"
+  find: drinks
+
+- search: ["butter", "bread"]
+  say: "Like butter scraped over too much bread."
+
+- search: ["onion", "onions"]
+  say: "One onion ring to rule them all."
+  find: onion
+
+- search: ["stew", "stews", "rabbit", "coney", "coneys"]
+  say: "There's only one way to eat a brace of coneys."
+  find: stew
+
+# Names
+
+- search: ["lembas", "lembas bread"]
+  say: "One small bite fills the stomach of a grown man. Pippin had four."
+  find: cornbread
+
+- search: ["mordor"]
+  say: "One does not simply walk into Mordor. Pack snacks."
+  find: snacks
+
+- search: ["gollum", "smeagol", "precious", "my precious"]
+  say: "We wants it. We needs it."
+  find: desserts
+
+- search: ["gandalf"]
+  say: "Dinner is never late. Nor is it early. It arrives precisely when it means to."
+
+# layouts/home.json adds "treebeard" to recipes that can't be rushed.
+- search: ["treebeard"]
+  say: "Don't be hasty. These take time."
+
+- search: ["bilbo", "eleventy-one"]
+  say: "Today is my one hundred and eleventh birthday!"
+  find: cake
+
+- search: ["shire", "the shire", "hobbit", "hobbits", "bag end"]
+  say: "Look for the round green door."
+
+# Star Trek
+
+- search: ["chocolate"]
+  say: "I never met a chocolate I didn't like."
+
+- search: ["cake", "cakes"]
+  say: "It is a cellular peptide cake. With mint frosting."
+  find: cake
+
+- search: ["tea", "earl grey", "tea earl grey hot", "picard"]
+  say: "Tea. Earl Grey. Hot."
+  find: drinks
+
+- search: ["romulan ale"]
+  say: '"Romulan ale should be illegal." "It is."'
+  find: drinks
+
+- search: ["worf", "klingon", "klingons", "prune juice"]
+  say: "A warrior's drink!"
+  find: drinks
+
+- search: ["borg", "the borg"]
+  say: "Resistance is futile."
+
+- search: ["darmok", "darmok and jalad", "darmok and jalad at tanagra", "tanagra"]
+  say: "Shaka, when the walls fell."
+
+- search: ["mccoy", "dr mccoy", "bones"]
+  say: "I'm a doctor, not a cook!"
+  find: mains
+
+- search: ["quark", "ferengi"]
+  say: "Rule of Acquisition 214: Never begin a business negotiation on an empty stomach."
+  find: snacks
+
+- search: ["cheap"]
+  say: "Rule of Acquisition 3: Never spend more for an acquisition than you have to."
+
+- search: ["gagh"]
+  say: "Best served live. Or try the pasta."
+  find: pasta
+
+- search: ["make it so"]
+  say: "Engage!"
+  find: mains
+
+- search: ["wesley", "wesley crusher"]
+  say: "Shut up, Wesley!"
+
+# Bag End has four lit windows in dark mode.
+- search: ["four lights", "4 lights", "there are four lights"]
+  say: "There are four lights!"

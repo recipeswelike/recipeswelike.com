@@ -1,0 +1,52 @@
+{{- /* Stops the build when a recipe has a missing or misspelled tag. */ -}}
+{{- $page := . -}}
+{{- $file := .File.Path -}}
+{{- range $field := slice "types" "cuisines" -}}
+  {{- $allowed := index hugo.Data.tags $field -}}
+  {{- range index $page.Params $field -}}
+    {{- if not (in $allowed .) -}}
+      {{- errorf "%s: %q is not one of the %s in data/tags.yml" $file . $field -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not .Params.types -}}
+  {{- errorf "%s: add at least one of the types in data/tags.yml, or it won't be listed" $file -}}
+{{- end -}}
+{{- if not .Params.shared_by -}}
+  {{- errorf "%s: add shared_by, with the first name of whoever is sharing the recipe" $file -}}
+{{- end -}}
+{{- if not (findRE `^\d{4}-\d\d-\d\d($|[ T]\d\d:\d\d)` (printf "%v" .Params.added)) -}}
+  {{- errorf "%s: add the date you're adding it, like this: added: 2026-12-23, or with a time, like this: added: 2026-12-23 18:30" $file -}}
+{{- end -}}
+{{- if not (in (slice 1 2 3) .Params.cost) -}}
+  {{- errorf "%s: cost must be 1, 2, or 3" $file -}}
+{{- end -}}
+{{- if isset .Params "health" -}}
+  {{- errorf "%s: use healthy: true for a healthy recipe, or delete the health line" $file -}}
+{{- end -}}
+{{- $images := partial "images.html" . -}}
+{{- $cards := partial "cards.html" . -}}
+{{- $captions := cond (reflect.IsSlice .Params.caption) .Params.caption (slice .Params.caption) -}}
+{{- if and $cards (ne (len $cards) (len $captions)) -}}
+  {{- errorf "%s: the caption line needs %d captions, one for each card, but it has %d" $file (len $cards) (len $captions) -}}
+{{- end -}}
+{{- $names := slice -}}
+{{- range .Resources.ByType "image" -}}
+  {{- $names = $names | append .Name -}}
+{{- end -}}
+{{- with complement $images $names -}}
+  {{- $all := $images | append . -}}
+  {{- $line := printf "image: %s" (jsonify (index $all 0)) -}}
+  {{- if gt (len $all) 1 -}}{{- $line = printf "image: %s, in the order you want them," (jsonify $all) -}}{{- end -}}
+  {{- if gt (len $cards) 1 -}}
+    {{- errorf "%s: the image line is missing %s. Add it to the card it goes with" $file (delimit . ", ") -}}
+  {{- else -}}
+    {{- errorf "%s: the image line is missing %s. Make it say %s with no # in front of it" $file (delimit . ", ") $line -}}
+  {{- end -}}
+{{- end -}}
+{{- range .Resources.ByType "text" -}}
+  {{- $name := replaceRE `\.[^.]+$` "" .Name -}}
+  {{- if not (in (apply $names "replaceRE" `\.[^.]+$` "" ".") $name) -}}
+    {{- errorf "%s: %s won't show up, because there's no picture named %s to go with it" $file .Name $name -}}
+  {{- end -}}
+{{- end -}}

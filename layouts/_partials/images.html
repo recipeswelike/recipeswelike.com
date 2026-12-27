@@ -1,0 +1,8 @@
+{{- /* The names of a recipe's pictures, as one list. */ -}}
+{{- $images := slice -}}
+{{- range partial "cards.html" . -}}
+  {{- range .images -}}
+    {{- $images = $images | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $images -}}

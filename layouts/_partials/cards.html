@@ -1,0 +1,17 @@
+{{- /* A recipe's pictures, grouped into cards, each with its own caption. Usually it's all one card. For more than one, image and caption are both lists, in the same order. */ -}}
+{{- $cards := slice -}}
+{{- $caption := .Params.caption -}}
+{{- with .Params.image -}}
+  {{- $images := cond (reflect.IsSlice .) . (slice .) -}}
+  {{- $grouped := reflect.IsSlice $caption -}}
+  {{- range $images -}}{{- if reflect.IsSlice . -}}{{- $grouped = true -}}{{- end -}}{{- end -}}
+  {{- if $grouped -}}
+    {{- $captions := cond (reflect.IsSlice $caption) $caption (slice $caption) -}}
+    {{- range $i, $image := $images -}}
+      {{- $cards = $cards | append (dict "images" (cond (reflect.IsSlice $image) $image (slice $image)) "caption" (index $captions $i)) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $cards = slice (dict "images" $images "caption" $caption) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $cards -}}
