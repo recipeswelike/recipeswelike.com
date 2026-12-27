@@ -22,7 +22,7 @@ GitHub hosts this site for us, and it [records visitors' IP addresses](https://d
 
 ## If you send us a recipe
 
-We'll have your email address, and we'll only use it to write back to you. The site shows your first name and your recipe.
+Sending it means you're okay with us putting it on the site, with your first name, where anyone can use it. We'll have your email address, and we'll only use it to write back to you.
 
 ## Using what's here
 
