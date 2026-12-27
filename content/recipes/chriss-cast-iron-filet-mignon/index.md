@@ -37,10 +37,10 @@ servings: 1 steak per person
 
 ## Notes
 
-- **What size pan?** I use a 12-inch Lodge, and it fits four filets well.
+- **What size pan?** Chris uses a 12-inch Lodge, and it fits four filets well.
 - **Is the pan ready?** Every stove is different, so you'll get a feel for yours. Heat the pan empty for 5 to 10 minutes. When a drop of water dances around and disappears, add the oil. Lots of smoke? Take it off the heat for a minute.
-- **When is the meat done?** I pull mine at 120°F, and they usually come out a perfect medium-rare, because steak keeps cooking while it rests. Your thermometer and oven aren't mine, though. Start at 125°F and find your own way.
+- **When is the meat done?** Chris pulls his at 120°F, and they usually come out a perfect medium-rare, because steak keeps cooking while it rests. Your thermometer and oven aren't his, though. Start at 125°F and find your own way.
 - **Have some steaks that are thicker than others?** No problem! Put the probe in the thinnest one, because it'll be done first. Once you hit your target temp, take that steak out, move the probe to the next thinnest, and put the pan back in.
 - **Playing it safe:** The USDA says 145°F plus a 3-minute rest. Please do that for young kids, older folks, anyone who's pregnant or gets sick easily, and any meat labeled "mechanically" or "blade" tenderized.
-- **Other steaks:** I've also had great success with American wagyu NY strips. Any nice, thick steak works well this way.
+- **Other steaks:** Chris has also had great success with American wagyu NY strips. Any nice, thick steak works well this way.
 - **Silver skin:** See a thin, shiny layer on the meat? Ask your butcher to trim it off. It's chewy, and it has no business on a steak this nice.
