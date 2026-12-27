@@ -7,6 +7,7 @@ added: 2026-12-26
 types: ["Mains"]
 cuisines: ["American"]
 cost: 2
+healthy: true
 time:
   prep: 15
   cook: 60

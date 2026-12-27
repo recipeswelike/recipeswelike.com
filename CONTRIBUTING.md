@@ -127,7 +127,7 @@ draft: true
 | `types` | The part it plays in a meal. If people graze on it before or without a meal, it's Snacks & Appetizers. Use two only if you really serve it both ways. |
 | `cuisines` | Any that apply, or `[]` for none. |
 | `cost` | Rough cost per serving: `1` cheap, `2` moderate, `3` expensive. |
-| `healthy` | `true` if it's mostly vegetables, beans, seafood, or lean meat, and light on butter, cream, cheese, bacon, and sugar. Otherwise leave it out. |
+| `healthy` | `true` if it's mostly vegetables, beans, seafood, or lean meat, and light on butter, cream, cheese, bacon, and sugar. Otherwise leave it out. Don't count a marinade or glaze that mostly drips off or gets thrown out. |
 | `holiday` | `true` if you connect it with a holiday. Otherwise leave it out. |
 | `time` | Minutes. A total of 45 or less is listed as Quick. |
 | `time.chill` | Only for a long chill, such as `"overnight"`. It keeps the recipe off the Quick list. |
