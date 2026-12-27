@@ -169,3 +169,40 @@
 
 - search: ["frak", "frack", "frakkin", "frakking"]
   say: "Frak!"
+
+# Star Wars
+
+- search: ["star wars", "force", "the force", "may the force be with you", "jedi"]
+  say: "May the forks be with you."
+  find: mains
+
+- search: ["dark side", "the dark side", "vader", "darth vader", "sith"]
+  say: "Come to the dark side. We have cookies. They're oatmeal raisin."
+  find: cookies
+
+- search: ["yoda", "dagobah"]
+  say: "How you get so big, eating food of this kind?"
+  find: stew
+
+- search: ["ewok", "ewoks", "endor"]
+  say: "It appears you are to be the main course at a banquet in my honor."
+  find: mains
+
+- search: ["han solo", "kessel run", "millennium falcon"]
+  say: "It made the Kessel Run in less than twelve parsecs."
+  find: quick
+
+- search: ["ackbar", "admiral ackbar", "it's a trap", "calamari"]
+  say: "It's a trap!"
+  find: lobster
+
+- search: ["grogu", "baby yoda", "mandalorian", "the mandalorian"]
+  say: "This is the way."
+  find: soup
+
+- search: ["droid", "droids", "r2-d2", "r2d2", "c-3po", "c3po"]
+  say: "These aren't the droids you're looking for."
+
+- search: ["tauntaun", "hoth"]
+  say: "And I thought they smelled bad on the outside."
+  find: lamb
