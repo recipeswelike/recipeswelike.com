@@ -22,4 +22,8 @@ GitHub hosts this site for us, and it [records visitors' IP addresses](https://d
 
 ## If you send us a recipe
 
-We'll have your email address, and we'll only use it to write back to you. The site shows your first name and your recipe. If you change your mind, [tell us](mailto:more@recipeswelike.com) and we'll take it down.
+We'll have your email address, and we'll only use it to write back to you. The site shows your first name and your recipe.
+
+## Using what's here
+
+Use anything on this site however you like, no credit needed. If something here is yours, like a recipe you sent us, and you want it taken down, [just ask](mailto:more@recipeswelike.com).
