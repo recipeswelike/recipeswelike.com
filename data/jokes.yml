@@ -145,3 +145,27 @@
 # Bag End has four lit windows in dark mode.
 - search: ["four lights", "4 lights", "there are four lights"]
   say: "There are four lights!"
+
+# Battlestar Galactica
+
+- search: ["battlestar", "galactica", "battlestar galactica", "adama", "so say we all"]
+  say: "So say we all!"
+  find: mains
+
+- search: ["leftover", "leftovers"]
+  say: "All of this has happened before, and all of it will happen again."
+  find: soup
+
+- search: ["toaster", "toasters"]
+  say: "Frakkin' toasters!"
+  find: toast
+
+- search: ["starbuck", "starbucks"]
+  say: '"What do you hear, Starbuck?" "Nothing but the rain."'
+  find: drinks
+
+- search: ["33", "33 minutes", "thirty-three", "thirty-three minutes"]
+  say: "The Cylons will be back in 33 minutes. Cook fast."
+
+- search: ["frak", "frack", "frakkin", "frakking"]
+  say: "Frak!"
