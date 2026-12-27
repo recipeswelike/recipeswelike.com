@@ -17,17 +17,20 @@
     button.hidden = false;
   }
 
+  function pick(theme) {
+    const age = theme === deviceTheme() ? 0 : 31536000; // 0 forgets the pick
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `theme=${theme}; Path=/; Max-Age=${age}; SameSite=Lax${secure}`;
+    apply();
+  }
+
   apply();
   addEventListener("pageshow", apply); // Also covers coming back with the Back button
   device.addEventListener("change", apply); // Such as a phone that goes dark at sunset
   addEventListener("DOMContentLoaded", () => {
     apply();
-    document.querySelector(".theme").addEventListener("click", () => {
-      const next = current() === "dark" ? "light" : "dark";
-      const age = next === deviceTheme() ? 0 : 31536000; // 0 forgets the pick
-      const secure = location.protocol === "https:" ? "; Secure" : "";
-      document.cookie = `theme=${next}; Path=/; Max-Age=${age}; SameSite=Lax${secure}`;
-      apply();
-    });
+    document.querySelector(".theme").addEventListener("click", () => pick(current() === "dark" ? "light" : "dark"));
+    // The words "light" and "dark" on the privacy page
+    document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.pick)));
   });
 })();

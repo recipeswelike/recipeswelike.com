@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{- /* A page of plain writing that isn't a recipe, such as the privacy page. */ -}}
+<article class="recipe">
+  <h1>{{ .Title }}</h1>
+  <div class="content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

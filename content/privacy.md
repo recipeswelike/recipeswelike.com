@@ -1,0 +1,25 @@
+---
+title: "Privacy"
+description: "Is it secret? Is it safe? Yes. This site doesn't track you."
+layout: "plain"
+---
+
+*"Is it secret? Is it safe?"*
+
+Yes. We don't track you. There are no ads, no accounts, and no analytics on this web site. That's why you got to the recipes without having to click "Accept" on anything.
+
+## Cookies
+
+We use cookies to improve your experience. Mostly [oatmeal raisin]({{< relref "oatmeal-raisin-cookies" >}}). The only other one remembers if you picked {{< theme "light" >}} or {{< theme "dark" >}} mode in your web browser, for up to a year.
+
+## Searching
+
+Searching happens in your browser. It downloads the list of recipes and looks through it on your own device, so we never see what you type. What you're hungry for is your business.
+
+## GitHub
+
+GitHub hosts this site for us, and it [records visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) for security. We never see those either.
+
+## If you send us a recipe
+
+We'll have your email address, and we'll only use it to write back to you. The site shows your first name and your recipe. If you change your mind, [tell us](mailto:more@recipeswelike.com) and we'll take it down.

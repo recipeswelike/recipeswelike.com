@@ -9,6 +9,7 @@ It's a small [Hugo](https://gohugo.io) site with its own templates and no theme.
 ## What's where
 
 - `content/recipes/` - one folder per recipe
+- `content/privacy.md` - the privacy page
 - `data/tags.yml` - the types and cuisines a recipe can use
 - `data/jokes.yml` - secret replies in the search box
 - `layouts/` - page templates

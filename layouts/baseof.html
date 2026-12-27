@@ -50,7 +50,10 @@
     {{ block "main" . }}{{ end }}
   </main>
   <footer>
-    <p class="wrap{{ if .IsPage }} narrow{{ end }}">Have a recipe we'd like? Send it to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+    <div class="wrap{{ if .IsPage }} narrow{{ end }}">
+      <p>Have a recipe we'd like? Send it to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+      <a class="quiet" href="{{ "privacy/" | relURL }}">Privacy</a>
+    </div>
     <div class="scene" aria-hidden="true">
       <svg class="hills" viewBox="0 0 1200 90" preserveAspectRatio="none">
         <path class="far" d="M0 46C170 12 330 8 520 36S880 62 1200 18v72H0z"/>
