@@ -2,7 +2,7 @@
 title: "Karen's Lasagna"
 description: "An easy lasagna with meat sauce, one thick layer of ricotta, and mozzarella and Parmesan melted on top."
 shared_by: "Karen"
-added: 2026-12-26
+added: 2026-12-26 22:00
 types: ["Mains"]
 cuisines: ["Italian"]
 cost: 2

@@ -2,7 +2,7 @@
 title: "Grilled Ham Steak with Horseradish Glaze"
 description: "Ham steaks brushed on the grill with a sweet and tangy glaze of brown sugar, lemon juice, and horseradish."
 shared_by: "Chris"
-added: 2026-12-26
+added: 2026-12-26 21:50
 types: ["Mains"]
 cuisines: ["American"]
 cost: 1
