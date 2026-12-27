@@ -1,9 +1,11 @@
-// Light/dark switch. Starts out light, even on a device set to dark, because
-// light is easier to read here. Once someone picks a side, it's remembered in a
-// cookie for a year. Runs in <head>, before the page is drawn, so it never
-// flashes the wrong colors.
+// Light/dark switch. Follows the device's own setting until someone picks the
+// other one, which is remembered in a cookie for a year. Switching back to what
+// the device uses forgets the pick, so the site follows the device again. Runs
+// in <head>, before the page is drawn, so it never flashes the wrong colors.
 (() => {
-  const current = () => (document.cookie.match(/(?:^|; )theme=(light|dark)/) || [])[1] || "light";
+  const device = matchMedia("(prefers-color-scheme: dark)");
+  const deviceTheme = () => (device.matches ? "dark" : "light");
+  const current = () => (document.cookie.match(/(?:^|; )theme=(light|dark)/) || [])[1] || deviceTheme();
 
   function apply() {
     const theme = current();
@@ -17,12 +19,14 @@
 
   apply();
   addEventListener("pageshow", apply); // Also covers coming back with the Back button
+  device.addEventListener("change", apply); // Such as a phone that goes dark at sunset
   addEventListener("DOMContentLoaded", () => {
     apply();
     document.querySelector(".theme").addEventListener("click", () => {
       const next = current() === "dark" ? "light" : "dark";
+      const age = next === deviceTheme() ? 0 : 31536000; // 0 forgets the pick
       const secure = location.protocol === "https:" ? "; Secure" : "";
-      document.cookie = `theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+      document.cookie = `theme=${next}; Path=/; Max-Age=${age}; SameSite=Lax${secure}`;
       apply();
     });
   });
