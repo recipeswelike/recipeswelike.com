@@ -41,3 +41,4 @@ servings: 4 personal pizzas
 - **How hot is the water?** Josh uses the hottest water his tap can make. If yours comes out hotter than about 130°F, let it cool a little first, because water that's too hot can kill the yeast.
 - **Why does the top side go down?** The top dries out as it rises and gets a bit of a crust. That side sticks less, so the pizza slides off the peel more easily.
 - **Getting the timing right:** Josh's Ooni oven burns wood pellets. The time changes with the pellets you use and how thick your dough is, so keep an eye on the pizza and adjust as you go. There's a bit of an art to it.
+- **Need a sauce?** Make [Josh's Pizza Sauce]({{< relref "joshs-pizza-sauce" >}}) right on the pizza.
